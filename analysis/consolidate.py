@@ -18,6 +18,12 @@ Usage
     # several runs into one CSV
     python analysis/consolidate.py --zip run_a.zip --zip run_b.zip -o merged.csv
 
+    # Colab: auto-discover every run on Drive and append to the team CSV.
+    # Safe to re-run -- re-processing a run replaces its rows, never
+    # duplicates them, and never touches other contributors' rows.
+    python analysis/consolidate.py --drive --contributor "Your Name" \
+        --merge-into /content/drive/MyDrive/slm-distillation/team_predictions.csv
+
 Known gaps (see KNOWN_GAPS below and the generated _README):
   * `input_to_model` is empty -- ticket text is not kept in the eval exports.
   * `relevance` is filled from the judge's *equivalence* score.
@@ -317,6 +323,112 @@ def build_rows(
     return rows
 
 
+# ── Google Drive integration ──────────────────────────────────────────────────
+# Everyone on the team already mounts Drive in Colab at this path, with the
+# pipeline writing to outputs/{run_id}/evaluation/. So "auth" is just the Drive
+# mount that already happens in the session setup notebook -- no service
+# account, no credentials file, no API client. If the mount is missing we try
+# to perform it, which is a no-op outside Colab.
+DRIVE_ROOT = "/content/drive/MyDrive/slm-distillation"
+
+
+def ensure_drive_mounted(root: Path) -> bool:
+    """
+    Make sure Drive is available, mounting it if we're in Colab and it isn't.
+
+    Returns True if `root` exists afterwards. Outside Colab this just reports
+    whether the path happens to exist (e.g. Drive for Desktop on a laptop).
+    """
+    if root.exists():
+        return True
+    try:
+        from google.colab import drive  # type: ignore
+    except ImportError:
+        logger.error(
+            "%s not found. In Colab, run the session setup notebook first; "
+            "elsewhere pass --drive with the path to your synced Drive folder.",
+            root,
+        )
+        return False
+    logger.info("Drive not mounted -- mounting now (approve the popup)")
+    drive.mount("/content/drive")
+    if not root.exists():
+        logger.error("%s still not found after mounting", root)
+        return False
+    return True
+
+
+def discover_drive_runs(root: Path, latest: int = 0) -> list[RunPaths]:
+    """
+    Find every completed run under `root`/outputs/.
+
+    The pipeline names run directories with a leading timestamp
+    (e.g. 20260929_2353_Llama-3.2-3B-Instruct_ep5), so sorting by name sorts
+    chronologically. Runs without a labels_by_cluster.csv are still in
+    progress or failed, and are skipped.
+    """
+    if not ensure_drive_mounted(root):
+        return []
+
+    outputs = root / "outputs"
+    if not outputs.is_dir():
+        logger.error("no outputs/ folder under %s", root)
+        return []
+
+    runs = []
+    for d in sorted(outputs.iterdir(), reverse=True):
+        # Skip stray folders like "models"; real runs start with a timestamp.
+        if not d.is_dir() or not d.name[0].isdigit():
+            continue
+        eval_dir = d / "evaluation"
+        if not (eval_dir / "labels_by_cluster.csv").exists():
+            logger.warning("skipping %s -- no labels_by_cluster.csv", d.name)
+            continue
+        runs.append(RunPaths(root=eval_dir, run_id=d.name))
+
+    if latest > 0:
+        runs = runs[:latest]
+    logger.info("discovered %d run(s) under %s", len(runs), outputs)
+    return runs
+
+
+def merge_into_shared(new_rows: list[dict], shared: Path) -> list[dict]:
+    """
+    Merge rows into a shared team CSV.
+
+    A run is identified by (run_id, contributor). Re-running the script for a
+    run that is already in the file REPLACES that run's rows rather than
+    duplicating them, so the command is safe to re-run. Other contributors'
+    rows are always preserved untouched.
+    """
+    if not shared.exists():
+        logger.info("creating new shared CSV at %s", shared)
+        return new_rows
+
+    with shared.open(newline="", encoding="utf-8") as fh:
+        existing = list(csv.DictReader(fh))
+
+    incoming_keys = {(r["run_id"], r["contributor"]) for r in new_rows}
+    kept, replaced = [], 0
+    for row in existing:
+        if (row.get("run_id"), row.get("contributor")) in incoming_keys:
+            replaced += 1
+            continue
+        kept.append(row)
+
+    if replaced:
+        logger.info("replacing %d existing row(s) for %d re-run(s)",
+                    replaced, len(incoming_keys))
+    logger.info("keeping %d row(s) from other runs/contributors", len(kept))
+
+    # Normalise older files that predate a schema change.
+    merged = kept + new_rows
+    for row in merged:
+        for col in HEADER:
+            row.setdefault(col, "")
+    return merged
+
+
 def extract_zip(zip_path: Path, workdir: Path) -> Path:
     """Unpack a zip and return the evaluation/ folder inside it."""
     target = workdir / zip_path.stem
@@ -372,6 +484,17 @@ strict 17-column file is needed.
 This pipeline runs unbatched inference, so `batch`=NO and `batch_size`=1 on
 every row. Runs that used batching must report latency as
 (total batch latency / batch size) per the team spec.
+
+## Contributing from Colab
+At the end of a run, in a notebook cell:
+
+    !python analysis/consolidate.py --drive --contributor "Your Name" \\
+        --merge-into /content/drive/MyDrive/slm-distillation/team_predictions.csv
+
+This finds every completed run in your Drive outputs/ folder and merges them
+into the shared CSV. It is safe to re-run: rows for a run you already
+contributed are REPLACED, never duplicated, and other people's rows are never
+touched. Add `--latest 1` to contribute only your newest run.
 """
 
 
@@ -404,12 +527,30 @@ def main(argv: list[str] | None = None) -> int:
         "--contributor", default="",
         help="your name, recorded in the contributor column",
     )
+    parser.add_argument(
+        "--drive", nargs="?", const=DRIVE_ROOT, default=None, metavar="ROOT",
+        help="auto-discover every run under a Drive folder's outputs/ "
+             f"(default root: {DRIVE_ROOT})",
+    )
+    parser.add_argument(
+        "--latest", type=int, default=0, metavar="N",
+        help="with --drive, use only the N most recent runs (0 = all)",
+    )
+    parser.add_argument(
+        "--merge-into", type=Path, default=None, metavar="CSV",
+        help="merge results into a shared CSV, replacing rows with the same "
+             "(run_id, contributor) and keeping everyone else's",
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
-    if not args.eval_dir and not args.zip:
-        parser.error("provide at least one --eval-dir or --zip")
+    if not args.eval_dir and not args.zip and args.drive is None:
+        parser.error("provide at least one --eval-dir, --zip, or --drive")
+
+    if args.drive is not None and not args.contributor:
+        # Drive mode writes into a shared file, so rows must be attributable.
+        parser.error("--drive requires --contributor \"Your Name\"")
 
     prompts = load_prompts(args.config)
     all_rows: list[dict] = []
@@ -431,6 +572,9 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             sources.append(RunPaths(root=extract_zip(z, workdir), run_id=z.stem))
 
+        if args.drive is not None:
+            sources.extend(discover_drive_runs(Path(args.drive), args.latest))
+
         for src in sources:
             rows = build_rows(src, prompts, args.gpu_hourly, args.contributor)
             logger.info("%s -> %d rows", src.run_id, len(rows))
@@ -440,19 +584,33 @@ def main(argv: list[str] | None = None) -> int:
         logger.error("no rows produced")
         return 1
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=HEADER)
-        writer.writeheader()
-        writer.writerows(all_rows)
+    target = args.merge_into or args.output
+    out_rows = all_rows
+    if args.merge_into:
+        out_rows = merge_into_shared(all_rows, args.merge_into)
 
-    readme = args.output.with_name(args.output.stem + "_README.md")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Write via a temp file and replace, so an interrupted run can never
+    # truncate a shared CSV that holds other people's work.
+    tmp_out = target.with_suffix(target.suffix + ".tmp")
+    with tmp_out.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=HEADER, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(out_rows)
+    tmp_out.replace(target)
+
+    readme = target.with_name(target.stem + "_README.md")
     readme.write_text(KNOWN_GAPS, encoding="utf-8")
 
-    scored = sum(1 for r in all_rows if r["composite"])
+    scored = sum(1 for r in out_rows if r.get("composite"))
     logger.info("wrote %s (%d rows, %d with judge scores)",
-                args.output, len(all_rows), scored)
+                target, len(out_rows), scored)
     logger.info("wrote %s", readme)
+    if args.merge_into:
+        people = sorted({r.get("contributor", "") for r in out_rows if r.get("contributor")})
+        logger.info("shared CSV now covers %d run(s) from: %s",
+                    len({r.get("run_id") for r in out_rows}),
+                    ", ".join(people) or "(unattributed)")
     return 0
 
 

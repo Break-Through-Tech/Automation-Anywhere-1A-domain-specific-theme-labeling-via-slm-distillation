@@ -41,3 +41,14 @@ strict 17-column file is needed.
 This pipeline runs unbatched inference, so `batch`=NO and `batch_size`=1 on
 every row. Runs that used batching must report latency as
 (total batch latency / batch size) per the team spec.
+
+## Contributing from Colab
+At the end of a run, in a notebook cell:
+
+    !python analysis/consolidate.py --drive --contributor "Your Name" \
+        --merge-into /content/drive/MyDrive/slm-distillation/team_predictions.csv
+
+This finds every completed run in your Drive outputs/ folder and merges them
+into the shared CSV. It is safe to re-run: rows for a run you already
+contributed are REPLACED, never duplicated, and other people's rows are never
+touched. Add `--latest 1` to contribute only your newest run.
