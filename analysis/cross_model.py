@@ -517,12 +517,30 @@ def section_latency_reconciliation(rows: list[dict], groups: list[dict]) -> list
         "|---|---|---:|---:|---:|",
     ]
     b1 = [g for g in groups if g["batch_size"] == "1"]
+    no_text = sorted({
+        g["run_id"] for g in b1 if not g["words"]
+    })
     for g in sorted(b1, key=lambda x: (x["run_id"], x["role"])):
+        # A run whose export omitted the label text has no word count. Show a
+        # dash, not 0.00, which would read as a measured value.
+        wtxt = fmt(g["words"], 2) if g["words"] else "--"
         out.append(
-            f"| {g['run_id'][:22]} | {g['role']} | {fmt(g['words'], 2)} "
+            f"| {g['run_id'][:22]} | {g['role']} | {wtxt} "
             f"| {fmt(g['latency_s'])} | {fmt(g['s_per_word'])} |"
         )
     out.append("")
+
+    if no_text:
+        out += [
+            "> **Per-word latency unavailable** for "
+            + ", ".join(f"`{r[:24]}`" for r in no_text)
+            + ". Those exports omit the generated label text, so output length",
+            "> cannot be recovered. Ask the contributor to re-export with the",
+            "> `output_of_model` column, or supply their mean tokens/label --",
+            "> without it their run cannot join the cross-family latency",
+            "> comparison.",
+            "",
+        ]
 
     # Compare baseline vs fine-tuned on both views, per run.
     for run_id in sorted({g["run_id"] for g in b1}):
