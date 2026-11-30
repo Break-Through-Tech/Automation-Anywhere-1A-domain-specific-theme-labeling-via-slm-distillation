@@ -40,3 +40,6 @@ hf_cache/
 
 # Raw per-run eval outputs (downloaded from Drive)
 results/raw/
+
+# The consolidated team deliverable is tracked; raw per-run CSVs stay ignored.
+!results/consolidated_predictions.csv
