@@ -53,6 +53,10 @@ FULL_HEADER = HEADER + EXTRA
 #   "pipeline_summary" -- judge_summary.csv + metrics_summary.csv + business_eval.csv
 #                         from a standard pipeline run (wide, one row per split/model)
 #   "final_metrics"    -- a hand-rolled final_metrics.json with baseline/finetuned means
+#   "reported"         -- figures transcribed from a teammate's markdown report,
+#                         where no machine-readable file was ever committed.
+#                         Each entry records the file and heading it came from
+#                         so any number can be traced back and re-checked.
 SOURCES = [
     {
         "kind": "pipeline_summary",
@@ -85,7 +89,179 @@ SOURCES = [
         "n_predictions": 20,
         "notes": "baseline outscored fine-tuned; judge scale/rubric not recorded",
     },
+    # ── Transcribed from markdown reports ────────────────────────────────
+    # These runs never committed a metrics file. The numbers below are copied
+    # from the team reports named in source_path; nothing is inferred. Where a
+    # report gives only a composite, the three judge dimensions stay blank
+    # rather than being back-filled.
+    {
+        "kind": "reported",
+        "run_id": "gemma3_4b_smoke_ep3",
+        "contributor": "Team (via Hari)",
+        "model": "google/gemma-3-4b-it",
+        "split": "test",
+        "n_predictions": 20,
+        "source": "origin/btt_setup_hn:team_slmfinetune_results.md#1",
+        "notes": "497 tickets, 21 clusters, 3 epochs, T4. Judge composite "
+                 "from report; dimensions as reported.",
+        "metrics": {
+            "baseline": {"composite": 3.68, "relevance": 3.30,
+                         "faithfulness": 4.20, "specificity": 3.55,
+                         "cosine_score": 0.8041, "rouge": 0.5046},
+            "finetuned": {"composite": 3.89, "relevance": 3.55,
+                          "faithfulness": 4.45, "specificity": 3.65,
+                          "cosine_score": 0.8386, "rouge": 0.5354,
+                          "latency_s": 1.781},
+        },
+    },
+    {
+        "kind": "reported",
+        "run_id": "gemma3_4b_ep6_lr3e4",
+        "contributor": "Team (via Hari)",
+        "model": "google/gemma-3-4b-it",
+        "split": "test",
+        "n_predictions": 20,
+        "source": "origin/btt_setup_hn:team_slmfinetune_results.md#3",
+        "notes": "6 epochs + lr 3e-4 changed together; regressed vs the "
+                 "3-epoch run. Baseline figures are that same 3-epoch "
+                 "fine-tune, not an un-tuned model.",
+        "metrics": {
+            "finetuned": {"composite": 3.73, "cosine_score": 0.7571},
+        },
+    },
+    {
+        "kind": "reported",
+        "run_id": "qwen3_8b_smoke_ep3",
+        "contributor": "Team (via Hari)",
+        "model": "Qwen/Qwen3-8B",
+        "split": "test",
+        "n_predictions": 20,
+        "source": "origin/btt_setup_hn:team_slmfinetune_results.md#2",
+        "notes": "Ran only after an OOM fix. Cosine fell while the judge "
+                 "composite rose by 1.03 -- the two metrics disagree.",
+        "metrics": {
+            "baseline": {"composite": 2.92, "cosine_score": 0.4333,
+                         "rouge": 0.1136},
+            "finetuned": {"composite": 3.95, "relevance": 3.95,
+                          "faithfulness": 4.30, "specificity": 3.60,
+                          "cosine_score": 0.3406, "rouge": 0.1073,
+                          "latency_s": 5.434},
+        },
+    },
+    {
+        "kind": "reported",
+        "run_id": "smollm2_360m_smoke",
+        "contributor": "Team (via Hari)",
+        "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "split": "test",
+        "n_predictions": 20,
+        "source": "origin/btt_setup_hn:SLM_Smoke_Test_Comparison.md#4",
+        "notes": "Supplementary smoke test. Formatting and instruction "
+                 "following were reported as unreliable.",
+        "metrics": {
+            "baseline": {"composite": 3.00, "cosine_score": 0.5246},
+            "finetuned": {"composite": 3.55, "cosine_score": 0.6004},
+        },
+    },
+    {
+        "kind": "reported",
+        "run_id": "qwen25_3b_smoke_ep3",
+        "contributor": "Team (via Hari)",
+        "model": "Qwen/Qwen2.5-3B-Instruct",
+        "split": "test",
+        "n_predictions": 20,
+        "source": "origin/btt_setup_hn:SLM_Smoke_Test_Comparison.md#4",
+        "notes": "Smoke-test report of the same model DK later ran with "
+                 "per-prediction output (run qwen25_3b_pilot). Judge figures "
+                 "differ between the two; kept separate rather than merged.",
+        "metrics": {
+            "baseline": {"composite": 2.85, "cosine_score": 0.7252},
+            "finetuned": {"composite": 3.80, "cosine_score": 0.8077},
+        },
+    },
+    {
+        "kind": "reported",
+        "run_id": "phi35_optimization_B",
+        "contributor": "HN",
+        "model": "microsoft/Phi-3.5-mini-instruct",
+        "split": "val",
+        "n_predictions": 15,
+        "source": "origin/btt_setup_hn:experiments/phi_optimization/"
+                  "Phi_Optimization_Results.md",
+        "notes": "lr 1e-4 vs experiment A's 2e-4. Validation split only.",
+        "metrics": {
+            "baseline": {"composite": 4.0222, "relevance": 3.6667,
+                         "faithfulness": 4.60, "specificity": 3.80,
+                         "cosine_score": 0.7727, "rouge": 0.5029,
+                         "bertscore": 0.9163, "latency_s": 1.5878},
+            "finetuned": {"composite": 4.1111, "relevance": 3.80,
+                          "faithfulness": 4.60, "specificity": 3.9333,
+                          "cosine_score": 0.7694, "rouge": 0.5215,
+                          "bertscore": 0.9169, "latency_s": 2.0690},
+            "teacher": {"latency_s": 0.6342},
+        },
+    },
+    {
+        "kind": "reported",
+        "run_id": "phi35_1000_tickets",
+        "contributor": "HN",
+        "model": "microsoft/Phi-3.5-mini-instruct",
+        "split": "val",
+        "n_predictions": 25,
+        "source": "origin/btt_setup_hn:experiments/phi_optimization/"
+                  "Phi_Optimization_Results.md#larger-dataset-experiment",
+        "notes": "1000 tickets. Reclustered, so its validation set differs "
+                 "from experiment A/B -- not directly comparable to them.",
+        "metrics": {
+            "baseline": {"composite": 3.6533, "relevance": 3.28,
+                         "faithfulness": 4.24, "specificity": 3.44,
+                         "cosine_score": 0.7248, "rouge": 0.4711,
+                         "bertscore": 0.8979, "latency_s": 1.807},
+            "finetuned": {"composite": 3.7333, "relevance": 3.40,
+                          "faithfulness": 4.28, "specificity": 3.52,
+                          "cosine_score": 0.7961, "rouge": 0.4752,
+                          "bertscore": 0.9094, "latency_s": 2.061},
+            "teacher": {"latency_s": 0.658},
+        },
+    },
 ]
+
+
+def import_reported(src: dict) -> list[dict]:
+    """
+    Build summary rows from figures transcribed out of a markdown report.
+
+    Only the metrics the report actually states are written; everything else
+    stays blank. `source_path` names the report and section so any value can
+    be traced back.
+    """
+    rows = []
+    for role, metrics in src["metrics"].items():
+        row = blank_row()
+        model = src["model"] if role != "teacher" else "claude-haiku-4-5"
+        row.update({
+            "model_name": model,
+            "model_owner": resolve_owner(model),
+            "prompt_id": "ALL",
+            "batch": "NO",
+            "batch_size": "1",
+            "run_id": src["run_id"],
+            "cluster_id": "ALL",
+            "split": src.get("split", "test"),
+            "model_role": role,
+            "contributor": src["contributor"],
+            "n_predictions": str(src.get("n_predictions", "")),
+            "source_path": src["source"],
+            "notes": src.get("notes", ""),
+        })
+        for key, val in metrics.items():
+            row[key] = str(val)
+        if metrics.get("relevance"):
+            # These reports label the dimension "equivalence"; it is stored in
+            # the relevance column like every other reference-mode run.
+            row["relevance_source"] = "equivalence"
+        rows.append(row)
+    return rows
 
 
 def git_show(branch: str, path: str) -> str | None:
@@ -238,6 +414,8 @@ def collect() -> list[dict]:
             got = import_pipeline_summary(src)
         elif src["kind"] == "final_metrics":
             got = import_final_metrics(src)
+        elif src["kind"] == "reported":
+            got = import_reported(src)
         else:
             print(f"  [skip] unknown kind {src['kind']}", file=sys.stderr)
             continue
