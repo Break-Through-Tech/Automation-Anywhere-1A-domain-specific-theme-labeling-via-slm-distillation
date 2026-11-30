@@ -193,6 +193,18 @@ def load(csv_path: Path, split: str | None) -> list[dict]:
     return rows
 
 
+def is_summary(row: dict) -> bool:
+    """
+    True for a row that holds a MEAN rather than a single prediction.
+
+    Summary rows come from runs that only ever published aggregate numbers.
+    They are fine for reporting and ranking, but they carry no spread, so any
+    paired test, bootstrap or power calculation over them would be
+    meaningless -- one row cannot disagree with itself.
+    """
+    return row.get("row_kind") == "summary"
+
+
 def group_key(row: dict) -> tuple[str, str, str, str]:
     """
     A model within a run, at a given batch size.
@@ -252,6 +264,11 @@ def paired_diffs(
     base, fine = {}, {}
     for r in rows:
         if r["run_id"] != run_id:
+            continue
+        # A summary row is a mean over many predictions; pairing it with
+        # another mean would yield a single "difference" with no spread,
+        # which the bootstrap would then treat as real data.
+        if is_summary(r):
             continue
         key = (r["cluster_id"], r["prompt_id"], r.get("batch_size", "1"))
         val = fnum(r[metric])
@@ -577,22 +594,88 @@ def section_coverage(rows: list[dict], groups: list[dict]) -> list[str]:
     models = sorted({g["model"] for g in groups})
     runs = sorted({g["run_id"] for g in groups})
     scored = sum(1 for r in rows if fnum(r["composite"]) is not None)
-    return [
+    n_sum = sum(1 for r in rows if is_summary(r))
+    n_pred = len(rows) - n_sum
+    out = [
         "## Coverage",
         "",
         f"- Rows: **{len(rows)}** ({scored} with judge scores, "
         f"{100 * scored / len(rows):.0f}%)",
+        f"- Per-prediction rows: **{n_pred}** (usable for statistics)",
+        f"- Summary rows: **{n_sum}** (means only -- excluded from all tests)",
         f"- Runs: **{len(runs)}**",
         f"- Models: {', '.join(models)}",
         f"- Contributors: {', '.join(contributors) or '(none recorded)'}",
         f"- Batch sizes: {', '.join(sorted({g['batch_size'] for g in groups}))}",
         "",
     ]
+    return out
+
+
+def section_summary_runs(rows: list[dict]) -> list[str]:
+    """
+    Runs that published only aggregate means.
+
+    Listed separately so their numbers are visible without implying they
+    can be tested. A mean has no spread, so these rows support ranking and
+    reporting but no CI, no paired test and no power calculation.
+    """
+    srows = [r for r in rows if is_summary(r)]
+    if not srows:
+        return []
+
+    out = [
+        "## Summary-only runs (means, not per-prediction data)",
+        "",
+        "These runs published aggregate numbers only. They are shown for",
+        "completeness and are **excluded from every test above**: a mean",
+        "carries no spread, so it cannot produce a CI or a p-value. To bring",
+        "one of these into the statistics, its owner needs to commit the",
+        "per-cluster files (`llm_by_cluster.csv`, `nonllm_by_cluster.csv`,",
+        "`latency_by_cluster.csv`, `labels_by_cluster.csv`).",
+        "",
+        "| Run | Contributor | Split | Role | Model | Composite | Cosine | s/label |",
+        "|---|---|---|---|---|---:|---:|---:|",
+    ]
+    for r in sorted(srows, key=lambda x: (x["run_id"], x["split"], x["model_role"])):
+        out.append(
+            f"| {r['run_id']} | {r.get('contributor', '')} | {r['split']} "
+            f"| {r['model_role']} | {r['model_name']} "
+            f"| {fmt(fnum(r['composite']), 3)} "
+            f"| {fmt(fnum(r['cosine_score']))} "
+            f"| {fmt(fnum(r['latency_s']))} |"
+        )
+    out.append("")
+
+    # Surface the baseline-vs-finetuned direction, which is the whole point
+    # of including these runs even though they cannot be tested.
+    by_run: dict[str, dict[str, float]] = defaultdict(dict)
+    for r in srows:
+        val = fnum(r["composite"])
+        if val is not None and r["model_role"] in ("baseline", "finetuned"):
+            by_run[(r["run_id"], r["split"])][r["model_role"]] = val
+    deltas = []
+    for (run, split), d in sorted(by_run.items()):
+        if "baseline" in d and "finetuned" in d:
+            deltas.append((run, split, d["finetuned"] - d["baseline"]))
+    if deltas:
+        out += ["**Direction of the fine-tuning change** (untested):", ""]
+        for run, split, delta in deltas:
+            arrow = "improved" if delta > 0 else "regressed" if delta < 0 else "unchanged"
+            out.append(f"- `{run}` ({split}): **{delta:+.3f}** -- {arrow}")
+        out.append("")
+    return out
 
 
 def build_report(rows: list[dict], split: str | None) -> str:
+    # Groups drive the leaderboard, size and batch sections, which compare
+    # models against one another. Summary rows are means over a whole run and
+    # would sit in those tables as if they were a model's measured average, so
+    # they are kept out and reported in their own section instead.
     buckets: dict[tuple, list[dict]] = defaultdict(list)
     for r in rows:
+        if is_summary(r):
+            continue
         buckets[group_key(r)].append(r)
     groups = [summarise_group(v) for v in buckets.values()]
 
@@ -611,6 +694,7 @@ def build_report(rows: list[dict], split: str | None) -> str:
         + section_size(groups)
         + section_batch(groups)
         + section_latency_reconciliation(rows, groups)
+        + section_summary_runs(rows)
     )
 
 

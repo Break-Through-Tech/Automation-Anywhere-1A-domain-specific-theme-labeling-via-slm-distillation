@@ -485,6 +485,20 @@ This pipeline runs unbatched inference, so `batch`=NO and `batch_size`=1 on
 every row. Runs that used batching must report latency as
 (total batch latency / batch size) per the team spec.
 
+## Row kinds
+Rows carry a `row_kind` column once summary data has been imported:
+
+* `prediction` -- one model's output for one cluster x prompt. Usable for
+  every statistic.
+* `summary` -- a MEAN over a whole run, imported by
+  `analysis/import_summaries.py` from runs that only published aggregate
+  numbers. Correct for reporting and ranking, but a mean has no spread, so
+  these rows cannot support a CI, a paired test or a power calculation.
+  `cross_model.py` excludes them from all tests and lists them separately.
+
+Summary rows also carry `n_predictions` (where the source recorded it),
+`source_path` and `notes`.
+
 ## Contributing from Colab
 At the end of a run, in a notebook cell:
 
