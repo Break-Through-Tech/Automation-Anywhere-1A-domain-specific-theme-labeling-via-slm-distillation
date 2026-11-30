@@ -1,0 +1,18 @@
+{
+  "run_id": "20261111_0147_Llama-3.2-3B-Instruct_ep3",
+  "num_train_epochs": 3,
+  "learning_rate": 0.0002,
+  "global_step": 48,
+  "best_metric_eval_loss": 0.5987321734428406,
+  "eval_loss_per_epoch": [
+    0.7833,
+    0.6079,
+    0.5987
+  ],
+  "train_loss_logged": [
+    2.0485,
+    0.874,
+    0.6388,
+    0.5758
+  ]
+}

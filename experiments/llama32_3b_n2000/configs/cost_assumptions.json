@@ -1,0 +1,15 @@
+{
+  "_note": "Shared cost assumptions for the 17-column CSV. Prices copied from code/phase1/evaluation/business_eval.py (checked Oct 2026). Re-check before the final presentation.",
+  "slm_gpu_name": "Azure NC4as_T4_v3 (1x NVIDIA T4, 16GB)",
+  "slm_gpu_usd_per_hour": 0.53,
+  "slm_gpu_utilization": 1.0,
+  "_slm_note": "T4 is chosen because all Colab latencies were measured on a T4, so latency and price come from the same hardware. Utilization 1.0 means we only pay for busy GPU seconds (best case). Daksh used 0.35 USD/hr and 0.5 utilization; the team should agree on one setting.",
+  "teacher_model": "claude-haiku-4-5",
+  "teacher_usd_per_1m_tokens": {"input": 1.00, "output": 5.00},
+  "_teacher_note": "Token counts are estimated as characters / 4 from the real prompt and output of each row.",
+  "alternative_gpus_usd_per_hour": {
+    "aws_g6.xlarge_L4": 0.80,
+    "gcp_g2-standard-4_L4": 0.71,
+    "azure_NC4as_T4_v3_T4": 0.53
+  }
+}
