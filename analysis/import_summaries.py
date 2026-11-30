@@ -116,40 +116,6 @@ SOURCES = [
     },
     {
         "kind": "reported",
-        "run_id": "gemma3_4b_ep6_lr3e4",
-        "contributor": "Team (via Hari)",
-        "model": "google/gemma-3-4b-it",
-        "split": "test",
-        "n_predictions": 20,
-        "source": "origin/btt_setup_hn:team_slmfinetune_results.md#3",
-        "notes": "6 epochs + lr 3e-4 changed together; regressed vs the "
-                 "3-epoch run. Baseline figures are that same 3-epoch "
-                 "fine-tune, not an un-tuned model.",
-        "metrics": {
-            "finetuned": {"composite": 3.73, "cosine_score": 0.7571},
-        },
-    },
-    {
-        "kind": "reported",
-        "run_id": "qwen3_8b_smoke_ep3",
-        "contributor": "Team (via Hari)",
-        "model": "Qwen/Qwen3-8B",
-        "split": "test",
-        "n_predictions": 20,
-        "source": "origin/btt_setup_hn:team_slmfinetune_results.md#2",
-        "notes": "Ran only after an OOM fix. Cosine fell while the judge "
-                 "composite rose by 1.03 -- the two metrics disagree.",
-        "metrics": {
-            "baseline": {"composite": 2.92, "cosine_score": 0.4333,
-                         "rouge": 0.1136},
-            "finetuned": {"composite": 3.95, "relevance": 3.95,
-                          "faithfulness": 4.30, "specificity": 3.60,
-                          "cosine_score": 0.3406, "rouge": 0.1073,
-                          "latency_s": 5.434},
-        },
-    },
-    {
-        "kind": "reported",
         "run_id": "smollm2_360m_smoke",
         "contributor": "Team (via Hari)",
         "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
@@ -223,6 +189,89 @@ SOURCES = [
                           "bertscore": 0.9094, "latency_s": 2.061},
             "teacher": {"latency_s": 0.658},
         },
+    },
+    # ── From origin/btt_setup_mt:experiment-results.md ───────────────────
+    # The primary record for the Gemma 3 4B and Qwen3-8B runs. Hari's
+    # compilation summarises these, but this file carries the full tables,
+    # including a 1000-ticket Gemma run the compilation does not mention.
+    {
+        "kind": "reported",
+        "run_id": "gemma3_4b_1000_tickets",
+        "contributor": "MT",
+        "model": "google/gemma-3-4b-it",
+        "split": "test",
+        "n_predictions": 35,
+        "source": "origin/btt_setup_mt:experiment-results.md"
+                  "#gemma-3-4b-larger-dataset-run",
+        "notes": "1000 tickets, ~38 clusters, 7 test clusters. Reclustered, "
+                 "so not comparable with the 497-ticket run. Baseline "
+                 "already scored 4.15, so the fine-tuning gain is +0.03. "
+                 "Judge rejected its temperature setting; scoring was not "
+                 "deterministic.",
+        "metrics": {
+            "baseline": {"composite": 4.15, "relevance": 3.89,
+                         "faithfulness": 4.69, "specificity": 3.89,
+                         "cosine_score": 0.8201, "rouge": 0.5322},
+            "finetuned": {"composite": 4.18, "relevance": 3.97,
+                          "faithfulness": 4.69, "specificity": 3.89,
+                          "cosine_score": 0.8237, "rouge": 0.5758,
+                          "latency_s": 1.562},
+            "teacher": {"latency_s": 0.65},
+        },
+    },
+    {
+        "kind": "reported",
+        "run_id": "qwen3_8b_smoke_ep3",
+        "contributor": "MT",
+        "model": "Qwen/Qwen3-8B",
+        "split": "test",
+        "n_predictions": 20,
+        "source": "origin/btt_setup_mt:experiment-results.md"
+                  "#qwen3-8b-unblocked",
+        "notes": "Ran after a pipeline memory fix. Cosine fell while the "
+                 "judge composite rose by 1.03 -- the metrics disagree.",
+        "metrics": {
+            "baseline": {"composite": 2.92, "relevance": 2.90,
+                         "faithfulness": 3.15, "specificity": 2.70,
+                         "cosine_score": 0.4333, "rouge": 0.1136},
+            "finetuned": {"composite": 3.95, "relevance": 3.95,
+                          "faithfulness": 4.30, "specificity": 3.60,
+                          "cosine_score": 0.3406, "rouge": 0.1073,
+                          "latency_s": 5.434},
+            "teacher": {"latency_s": 0.80},
+        },
+    },
+    {
+        "kind": "reported",
+        "run_id": "gemma3_4b_ep6_lr3e4",
+        "contributor": "MT",
+        "model": "google/gemma-3-4b-it",
+        "split": "test",
+        "n_predictions": 20,
+        "source": "origin/btt_setup_mt:experiment-results.md"
+                  "#gemma-3-4b-hyperparameter-experiment",
+        "notes": "6 epochs + lr 3e-4 changed together; regressed vs the "
+                 "3-epoch run.",
+        "metrics": {
+            "baseline": {"composite": 3.62, "relevance": 3.35,
+                         "faithfulness": 4.10, "specificity": 3.40},
+            "finetuned": {"composite": 3.73, "relevance": 3.45,
+                          "faithfulness": 4.25, "specificity": 3.50,
+                          "cosine_score": 0.7571},
+        },
+    },
+    # ── From origin/btt_ks ───────────────────────────────────────────────
+    {
+        "kind": "final_metrics",
+        "branch": "origin/btt_ks",
+        "path": "experiments/llama3.2_3b/final_metrics.json",
+        "run_id": "llama32_3b_smoke_ep3",
+        "contributor": "KS",
+        "model": "meta-llama/Llama-3.2-3B-Instruct",
+        "split": "test",
+        "n_predictions": 20,
+        "notes": "500 samples, 3 epochs. The run Helen's zips also cover; "
+                 "kept separate because the judge figures differ.",
     },
 ]
 
