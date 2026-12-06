@@ -1,1 +1,21 @@
-
+metric,value
+model,Llama-3.1-8B-Instruct
+model_parameters,8B
+gpu,NVIDIA Tesla T4
+quantization,4-bit
+finetuning_method,QLoRA
+lora_rank,16
+lora_alpha,16
+lora_dropout,0.05
+batch_size,1
+gradient_accumulation,16
+effective_batch_size,16
+epochs,3
+initial_validation_loss,1.536
+final_validation_loss,0.9515
+absolute_loss_reduction,0.5845
+relative_loss_reduction_percent,38.05
+training_status,Completed
+adapter_saved,Yes
+evaluation_status,GPU memory constraints
+data_source,September 29 experimental report
