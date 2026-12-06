@@ -2,7 +2,7 @@
 
 ## 1. Experiment Overview
 
-- **Project:** Automation Anywhere — Domain-Specific Theme Labeling via SLM Distillation
+- **Project:** Automation Anywhere - Domain-Specific Theme Labeling via SLM Distillation
 - **Model:** Llama 3.1 8B Instruct
 - **Contributor:** Anna Arseienko
 - **Experiment date:** September 2026
