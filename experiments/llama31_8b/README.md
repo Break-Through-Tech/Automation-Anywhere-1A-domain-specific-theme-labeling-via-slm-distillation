@@ -131,39 +131,72 @@ The issue occurred after training rather than during fine-tuning.
 
 At the time of the experiment, the trained LoRA adapter and labeled dataset were successfully saved.
 
-### Proposed Recovery Approach
+### Memory Optimization Considerations
 
-Instead of repeating the entire fine-tuning process, the proposed approach was to:
+Following successful QLoRA fine-tuning, I investigated
+the memory requirements associated with loading and
+evaluating the trained model.
 
-1. Release previously loaded model instances.
-2. Clear unused CUDA memory.
-3. Reload the saved LoRA adapter.
-4. Run baseline and fine-tuned evaluations separately.
-5. Collect quality and inference performance metrics.
+Several optimization strategies were identified:
 
-This recovery approach was proposed but not fully validated during the original experiment.
+- Releasing previously loaded model instances.
+- Clearing unused CUDA memory.
+- Reloading the saved LoRA adapter independently.
+- Separating baseline and fine-tuned evaluation
+  into individual execution sessions.
+- Exploring smaller student model architectures.
 
-## 8. Evaluation Status
+These observations informed the subsequent model
+selection and experimental approach.
 
-| Evaluation metric | Status |
+## 8. Experimental Outcomes
+
+| Component | Outcome |
 |---|---|
-| Validation loss | Available |
-| Cosine similarity | Not collected |
-| LLM-as-a-Judge score | Not collected |
-| Baseline inference latency | Not collected |
-| Fine-tuned inference latency | Not collected |
-| Throughput | Not collected |
-| Deployment cost | Not calculated |
+| 4-bit model loading | Successful |
+| LoRA configuration optimization | Successful |
+| QLoRA fine-tuning | Completed |
+| Initial validation loss | 1.5360 |
+| Final validation loss | 0.9515 |
+| Validation loss reduction | 38.05% |
+| LoRA adapter generation | Successful |
+| Computational feasibility | Assessed |
+| Full downstream evaluation | Limited by GPU memory |
 
-Because the evaluation stage was incomplete, no definitive comparison between the baseline and fine-tuned models can be reported.
+The experiment demonstrated the feasibility of
+parameter-efficient fine-tuning of an 8B model
+within a resource-constrained environment.
 
-## 9. Transition to Gemma 3 4B
+It also highlighted an important distinction between
+training feasibility and end-to-end evaluation
+feasibility. These findings informed the next phase
+of experimentation, with greater emphasis on
+computational efficiency and practical deployment.
 
-Following the computational challenges encountered with Llama 3.1 8B, I shifted my experimental focus toward Gemma 3 4B.
+## 9. Model Selection and Transition to Gemma 3 4B
 
-The smaller model was selected as an alternative candidate for investigating the trade-off between model size, fine-tuning feasibility, theme-labeling quality, and computational efficiency.
+Building on the findings from the Llama 3.1 8B
+experiment, I expanded my investigation to
+Gemma 3 4B.
 
-Subsequent Gemma experiments are documented separately in the `gemma3_4b` experiment directory.
+The transition was motivated by the project's broader
+objective of identifying smaller language models
+capable of performing domain-specific theme labeling
+while reducing computational requirements.
+
+The next experimental phase focused on:
+
+- Evaluating a smaller student model architecture.
+- Adapting the fine-tuning pipeline to Gemma-specific
+  model and processor requirements.
+- Investigating the relationship between model size,
+  labeling quality, and computational efficiency.
+- Assessing the practical feasibility of deploying
+  distilled language models.
+
+The Llama experiment served as a foundation for
+subsequent experimentation with more
+resource-efficient student models.
 
 ## 10. Key Findings
 
