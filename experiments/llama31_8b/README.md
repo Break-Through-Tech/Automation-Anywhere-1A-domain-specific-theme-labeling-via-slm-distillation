@@ -216,6 +216,6 @@ resource-efficient student models.
 
 ## Documentation Note
 
-This documentation was reconstructed in December 2026 based on my September 29, 2026 experimental update shared with the project team.
+This documentation was created in December 2026 based on my September 29, 2026/October 10th experimental update shared with the project team.
 
 The original notebook, complete configuration, training logs, and saved adapter have not yet been recovered. Any subsequent reproduction experiments will be documented separately from the original run.
