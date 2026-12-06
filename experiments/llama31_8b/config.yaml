@@ -1,1 +1,38 @@
+# Llama 3.1 8B - QLoRA experiment
+# Contributor: Anna Arseienko
+# Experiment: September 2026
+# Reconstructed from historical experimental notes.
 
+device_mode: "colab"
+
+student_slm:
+  model_id: "meta-llama/Llama-3.1-8B-Instruct"
+
+lora:
+  r: 16
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+qlora:
+  load_in_4bit: true
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+
+# Hardware: NVIDIA Tesla T4
+# Effective batch size: 16
+#
+# Learning rate, scheduler and maximum sequence
+# length remain subject to verification.
+#
+# Partial historical configuration.
