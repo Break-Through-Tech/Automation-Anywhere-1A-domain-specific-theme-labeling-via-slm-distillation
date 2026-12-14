@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<title id="t">Fine-tuning gain versus baseline score, with teacher</title><desc id="d">Scatter of composite gain against baseline score across twelve runs, showing a strong negative correlation of r = -0.787. Weak baselines gain most; the two strongest baselines regressed. A shaded band marks the teacher LLM, Claude Haiku 4.5, at 4.33 to 4.72 in the two runs that judged it; every student baseline sits below it.</desc>
+<rect x="479.7" y="64" width="97.6" height="340" fill="#003d56" opacity="0.06"/>
+<line x1="479.7" y1="64" x2="479.7" y2="404" stroke="#003d56" stroke-width="1.5" opacity="0.55"/>
+<polygon points="479.7,398.0 485.7,404.0 479.7,410.0 473.7,404.0" fill="#003d56" stroke="#ffffff" stroke-width="2"/>
+<text x="479.7" y="424.0" font-size="11" fill="#003d56" text-anchor="middle" font-weight="600">4.33</text>
+<line x1="577.2" y1="64" x2="577.2" y2="404" stroke="#003d56" stroke-width="1.5" opacity="0.55"/>
+<polygon points="577.2,398.0 583.2,404.0 577.2,410.0 571.2,404.0" fill="#003d56" stroke="#ffffff" stroke-width="2"/>
+<text x="577.2" y="424.0" font-size="11" fill="#003d56" text-anchor="middle" font-weight="600">4.72</text>
+<text x="528.4" y="56.0" font-size="10" fill="#003d56" text-anchor="middle" font-weight="700">TEACHER LLM</text>
+<text x="58.0" y="26.0" font-size="17" fill="#003d56" text-anchor="start" font-weight="600">Weak models gain most</text>
+<text x="58.0" y="46.0" font-size="13" fill="#2c5a70" text-anchor="start" font-weight="400">Gain from fine-tuning vs. starting score   -   13 runs, 7 model families</text>
+<line x1="68" y1="392.3" x2="610" y2="392.3" stroke="#dce6ea" stroke-width="1"/>
+<text x="58.0" y="396.3" font-size="12" fill="#7b96a3" text-anchor="end" font-weight="400">-0.25</text>
+<line x1="68" y1="275.0" x2="610" y2="275.0" stroke="#dce6ea" stroke-width="1"/>
+<text x="58.0" y="279.0" font-size="12" fill="#7b96a3" text-anchor="end" font-weight="400">+0.25</text>
+<line x1="68" y1="216.4" x2="610" y2="216.4" stroke="#dce6ea" stroke-width="1"/>
+<text x="58.0" y="220.4" font-size="12" fill="#7b96a3" text-anchor="end" font-weight="400">+0.50</text>
+<line x1="68" y1="157.8" x2="610" y2="157.8" stroke="#dce6ea" stroke-width="1"/>
+<text x="58.0" y="161.8" font-size="12" fill="#7b96a3" text-anchor="end" font-weight="400">+0.75</text>
+<line x1="68" y1="99.2" x2="610" y2="99.2" stroke="#dce6ea" stroke-width="1"/>
+<text x="58.0" y="103.2" font-size="12" fill="#7b96a3" text-anchor="end" font-weight="400">+1.00</text>
+<line x1="68" y1="333.7" x2="610" y2="333.7" stroke="#a8bfc9" stroke-width="1.5"/>
+<text x="58.0" y="337.7" font-size="12" fill="#2c5a70" text-anchor="end" font-weight="600">0.00</text>
+<text x="567.1" y="325.7" font-size="10" fill="#7b96a3" text-anchor="end" font-weight="400">no change</text>
+<line x1="143.6" y1="64" x2="143.6" y2="404" stroke="#dce6ea" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="143.6" y="424.0" font-size="12" fill="#7b96a3" text-anchor="middle" font-weight="400">3.0</text>
+<line x1="269.7" y1="64" x2="269.7" y2="404" stroke="#dce6ea" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="269.7" y="424.0" font-size="12" fill="#7b96a3" text-anchor="middle" font-weight="400">3.5</text>
+<line x1="395.7" y1="64" x2="395.7" y2="404" stroke="#dce6ea" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="395.7" y="424.0" font-size="12" fill="#7b96a3" text-anchor="middle" font-weight="400">4.0</text>
+<text x="339.0" y="446.0" font-size="12" fill="#2c5a70" text-anchor="middle" font-weight="400">Baseline score before fine-tuning</text>
+<text transform="translate(20,234.0) rotate(-90)" font-size="12" fill="#2c5a70" text-anchor="middle">Composite gain from fine-tuning</text>
+<line x1="88.2" y1="147.0" x2="466.3" y2="355.7" stroke="#1183ad" stroke-width="2" stroke-dasharray="6 4" opacity="0.75"/>
+<circle cx="143.6" cy="204.7" r="6.5" fill="none" stroke="#7f9e18" stroke-width="2.5"/>
+<circle cx="299.2" cy="204.7" r="8" fill="#1183ad" stroke="#ffffff" stroke-width="2"/>
+<circle cx="105.8" cy="110.9" r="6.5" fill="none" stroke="#7f9e18" stroke-width="2.5"/>
+<circle cx="123.5" cy="92.1" r="6.5" fill="none" stroke="#7f9e18" stroke-width="2.5"/>
+<circle cx="433.5" cy="326.6" r="6.5" fill="none" stroke="#7f9e18" stroke-width="2.5"/>
+<circle cx="299.9" cy="307.9" r="6.5" fill="none" stroke="#7f9e18" stroke-width="2.5"/>
+<circle cx="315.1" cy="284.4" r="6.5" fill="none" stroke="#7f9e18" stroke-width="2.5"/>
+<circle cx="303.2" cy="251.6" r="8" fill="#1183ad" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345.3" cy="298.5" r="8" fill="#1183ad" stroke="#ffffff" stroke-width="2"/>
+<circle cx="443.6" cy="251.6" r="11" fill="none" stroke="#b5377f" stroke-width="2" opacity="0.45"/>
+<circle cx="443.6" cy="251.6" r="7.5" fill="#b5377f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345.3" cy="298.5" r="6.5" fill="none" stroke="#7f9e18" stroke-width="2.5"/>
+<circle cx="357.9" cy="353.1" r="6.5" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="244.5" cy="368.8" r="6.5" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="135.5" y="96.1" font-size="11.5" fill="#2c5a70" text-anchor="start" font-weight="400">Qwen3-8B</text>
+<text x="117.8" y="122.9" font-size="11.5" fill="#2c5a70" text-anchor="start" font-weight="400">Qwen2.5-3B</text>
+<text x="346.9" y="358.1" font-size="11.5" fill="#c0392b" text-anchor="end" font-weight="600">Phi-3.5-mini</text>
+<text x="234.5" y="372.8" font-size="11.5" fill="#c0392b" text-anchor="end" font-weight="600">Mistral-7B</text>
+<text x="444.5" y="340.6" font-size="11.5" fill="#2c5a70" text-anchor="start" font-weight="400">Gemma-3-4B</text>
+<line x1="443.6" y1="238.6" x2="443.6" y2="169.5" stroke="#b5377f" stroke-width="1" opacity="0.45"/>
+<text x="456.6" y="148.1" font-size="11.5" fill="#b5377f" text-anchor="end" font-weight="700">Llama-3.2-3B, 2,000 tickets</text>
+<text x="74.0" y="78.0" font-size="11" fill="#7b96a3" text-anchor="start" font-weight="400" font-style="italic">weak start, big gain</text>
+<text x="466.3" y="388.8" font-size="11" fill="#c0392b" text-anchor="end" font-weight="400" font-style="italic">strong start, got worse</text>
+<text x="632.0" y="70.0" font-size="10" fill="#7b96a3" text-anchor="start" font-weight="700">RUN</text>
+<circle cx="639" cy="90" r="8" fill="#1183ad" stroke="#ffffff" stroke-width="2"/>
+<text x="653.0" y="94.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">improved</text>
+<text x="653.0" y="106.0" font-size="10" fill="#7b96a3" text-anchor="start" font-weight="400">(tested)</text>
+<circle cx="639" cy="124" r="6.5" fill="none" stroke="#7f9e18" stroke-width="2.5"/>
+<text x="653.0" y="128.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">improved</text>
+<text x="653.0" y="140.0" font-size="10" fill="#7b96a3" text-anchor="start" font-weight="400">(summary)</text>
+<circle cx="639" cy="158" r="6.5" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="653.0" y="162.0" font-size="11" fill="#c0392b" text-anchor="start" font-weight="600">regressed</text>
+<circle cx="639" cy="184" r="7.5" fill="#b5377f" stroke="#ffffff" stroke-width="2"/>
+<text x="653.0" y="188.0" font-size="11" fill="#b5377f" text-anchor="start" font-weight="600">n = 60 run</text>
+<text x="653.0" y="200.0" font-size="10" fill="#7b96a3" text-anchor="start" font-weight="400">(4x the data)</text>
+<polygon points="639.0,217.0 646.0,224.0 639.0,231.0 632.0,224.0" fill="#003d56" stroke="#ffffff" stroke-width="2"/>
+<text x="653.0" y="228.0" font-size="11" fill="#003d56" text-anchor="start" font-weight="600">teacher LLM</text>
+<text x="653.0" y="240.0" font-size="10" fill="#7b96a3" text-anchor="start" font-weight="400">(Claude Haiku 4.5)</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="462" viewBox="0 0 760 462" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<title id="t">Tickets per category in the Bitext dataset</title><desc id="d">Horizontal bar chart of the 11 Bitext categories (26,872 messages). ACCOUNT, CONTACT and DELIVERY, the categories our pipeline samples from, are highlighted; together they hold 9,979 messages, 60% of them ACCOUNT.</desc>
+<text x="10.0" y="30.0" font-size="17" fill="#003d56" text-anchor="start" font-weight="600">Our sample comes mostly from account tickets</text>
+<text x="10.0" y="52.0" font-size="13" fill="#2c5a70" text-anchor="start" font-weight="400">Messages per category, full Bitext dataset (26,872 messages)</text>
+<rect x="10" y="64" width="12" height="12" rx="2" fill="#1183ad"/>
+<text x="28.0" y="75.0" font-size="12" fill="#2c5a70" text-anchor="start" font-weight="400">used by our pipeline</text>
+<rect x="170" y="64" width="12" height="12" rx="2" fill="#a8bfc9"/>
+<text x="188.0" y="75.0" font-size="12" fill="#2c5a70" text-anchor="start" font-weight="400">not used</text>
+<line x1="130.0" y1="86" x2="130.0" y2="422" stroke="#dce6ea" stroke-width="1"/>
+<text x="130.0" y="440.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">0</text>
+<line x1="303.7" y1="86" x2="303.7" y2="422" stroke="#dce6ea" stroke-width="1"/>
+<text x="303.7" y="440.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">2,000</text>
+<line x1="477.5" y1="86" x2="477.5" y2="422" stroke="#dce6ea" stroke-width="1"/>
+<text x="477.5" y="440.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">4,000</text>
+<text x="120.0" y="110.0" font-size="13" fill="#003d56" text-anchor="end" font-weight="600">Account</text>
+<path d="M130.0,96.0 H646.0 Q650.0,96.0 650.0,100.0 V112.0 Q650.0,116.0 646.0,116.0 H130.0 Z" fill="#1183ad"/>
+<text x="658.0" y="110.0" font-size="12" fill="#003d56" text-anchor="start" font-weight="600">5,986</text>
+<text x="120.0" y="140.0" font-size="13" fill="#2c5a70" text-anchor="end" font-weight="400">Order</text>
+<path d="M130.0,126.0 H472.4 Q476.4,126.0 476.4,130.0 V142.0 Q476.4,146.0 472.4,146.0 H130.0 Z" fill="#a8bfc9"/>
+<text x="484.4" y="140.0" font-size="12" fill="#7b96a3" text-anchor="start" font-weight="400">3,988</text>
+<text x="120.0" y="170.0" font-size="13" fill="#2c5a70" text-anchor="end" font-weight="400">Refund</text>
+<path d="M130.0,156.0 H385.9 Q389.9,156.0 389.9,160.0 V172.0 Q389.9,176.0 385.9,176.0 H130.0 Z" fill="#a8bfc9"/>
+<text x="397.9" y="170.0" font-size="12" fill="#7b96a3" text-anchor="start" font-weight="400">2,992</text>
+<text x="120.0" y="200.0" font-size="13" fill="#2c5a70" text-anchor="end" font-weight="400">Invoice</text>
+<path d="M130.0,186.0 H299.7 Q303.7,186.0 303.7,190.0 V202.0 Q303.7,206.0 299.7,206.0 H130.0 Z" fill="#a8bfc9"/>
+<text x="311.7" y="200.0" font-size="12" fill="#7b96a3" text-anchor="start" font-weight="400">1,999</text>
+<text x="120.0" y="230.0" font-size="13" fill="#003d56" text-anchor="end" font-weight="600">Contact</text>
+<path d="M130.0,216.0 H299.7 Q303.7,216.0 303.7,220.0 V232.0 Q303.7,236.0 299.7,236.0 H130.0 Z" fill="#1183ad"/>
+<text x="311.7" y="230.0" font-size="12" fill="#003d56" text-anchor="start" font-weight="600">1,999</text>
+<text x="120.0" y="260.0" font-size="13" fill="#2c5a70" text-anchor="end" font-weight="400">Payment</text>
+<path d="M130.0,246.0 H299.6 Q303.6,246.0 303.6,250.0 V262.0 Q303.6,266.0 299.6,266.0 H130.0 Z" fill="#a8bfc9"/>
+<text x="311.6" y="260.0" font-size="12" fill="#7b96a3" text-anchor="start" font-weight="400">1,998</text>
+<text x="120.0" y="290.0" font-size="13" fill="#2c5a70" text-anchor="end" font-weight="400">Feedback</text>
+<path d="M130.0,276.0 H299.5 Q303.5,276.0 303.5,280.0 V292.0 Q303.5,296.0 299.5,296.0 H130.0 Z" fill="#a8bfc9"/>
+<text x="311.5" y="290.0" font-size="12" fill="#7b96a3" text-anchor="start" font-weight="400">1,997</text>
+<text x="120.0" y="320.0" font-size="13" fill="#003d56" text-anchor="end" font-weight="600">Delivery</text>
+<path d="M130.0,306.0 H299.2 Q303.2,306.0 303.2,310.0 V322.0 Q303.2,326.0 299.2,326.0 H130.0 Z" fill="#1183ad"/>
+<text x="311.2" y="320.0" font-size="12" fill="#003d56" text-anchor="start" font-weight="600">1,994</text>
+<text x="120.0" y="350.0" font-size="13" fill="#2c5a70" text-anchor="end" font-weight="400">Shipping</text>
+<path d="M130.0,336.0 H297.1 Q301.1,336.0 301.1,340.0 V352.0 Q301.1,356.0 297.1,356.0 H130.0 Z" fill="#a8bfc9"/>
+<text x="309.1" y="350.0" font-size="12" fill="#7b96a3" text-anchor="start" font-weight="400">1,970</text>
+<text x="120.0" y="380.0" font-size="13" fill="#2c5a70" text-anchor="end" font-weight="400">Subscription</text>
+<path d="M130.0,366.0 H212.8 Q216.8,366.0 216.8,370.0 V382.0 Q216.8,386.0 212.8,386.0 H130.0 Z" fill="#a8bfc9"/>
+<text x="224.8" y="380.0" font-size="12" fill="#7b96a3" text-anchor="start" font-weight="400">999</text>
+<text x="120.0" y="410.0" font-size="13" fill="#2c5a70" text-anchor="end" font-weight="400">Cancel</text>
+<path d="M130.0,396.0 H208.5 Q212.5,396.0 212.5,400.0 V412.0 Q212.5,416.0 208.5,416.0 H130.0 Z" fill="#a8bfc9"/>
+<text x="220.5" y="410.0" font-size="12" fill="#7b96a3" text-anchor="start" font-weight="400">950</text>
+<line x1="130" y1="86" x2="130" y2="422" stroke="#a8bfc9" stroke-width="1"/>
+</svg>

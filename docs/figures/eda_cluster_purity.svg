@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="598" viewBox="0 0 760 598" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<title id="t">What each ticket cluster contains</title><desc id="d">Horizontal bar chart of the 21 clusters HDBSCAN found in a 500-ticket sample. 13 clusters contain a single customer intent. The other 8 mix account-management intents such as edit, switch and delete account. 3 tickets were outliers.</desc>
+<text x="10.0" y="30.0" font-size="17" fill="#003d56" text-anchor="start" font-weight="600">13 of 21 clusters hold a single customer need</text>
+<text x="10.0" y="52.0" font-size="13" fill="#2c5a70" text-anchor="start" font-weight="400">Tickets per cluster, 500-ticket sample, labeled by most common intent (3 outliers dropped)</text>
+<rect x="10" y="64" width="12" height="12" rx="2" fill="#1183ad"/>
+<text x="28.0" y="75.0" font-size="12" fill="#2c5a70" text-anchor="start" font-weight="400">every ticket has the same intent</text>
+<rect x="231" y="65" width="10" height="10" rx="2" fill="none" stroke="#1183ad" stroke-width="2"/>
+<text x="248.0" y="75.0" font-size="12" fill="#2c5a70" text-anchor="start" font-weight="400">mixed intents (share of most common one shown)</text>
+<line x1="210.0" y1="88" x2="210.0" y2="554" stroke="#dce6ea" stroke-width="1"/>
+<text x="210.0" y="572.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">0</text>
+<line x1="290.0" y1="88" x2="290.0" y2="554" stroke="#dce6ea" stroke-width="1"/>
+<text x="290.0" y="572.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">10</text>
+<line x1="370.0" y1="88" x2="370.0" y2="554" stroke="#dce6ea" stroke-width="1"/>
+<text x="370.0" y="572.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">20</text>
+<line x1="450.0" y1="88" x2="450.0" y2="554" stroke="#dce6ea" stroke-width="1"/>
+<text x="450.0" y="572.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">30</text>
+<line x1="530.0" y1="88" x2="530.0" y2="554" stroke="#dce6ea" stroke-width="1"/>
+<text x="530.0" y="572.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">40</text>
+<line x1="610.0" y1="88" x2="610.0" y2="554" stroke="#dce6ea" stroke-width="1"/>
+<text x="610.0" y="572.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">50</text>
+<text x="410.0" y="590.0" font-size="11" fill="#7b96a3" text-anchor="middle" font-weight="400">tickets in cluster</text>
+<text x="200.0" y="107.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">delivery period</text>
+<path d="M210.0,96.0 H566.0 Q570.0,96.0 570.0,100.0 V106.0 Q570.0,110.0 566.0,110.0 H210.0 Z" fill="#1183ad"/>
+<text x="578.0" y="107.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">45</text>
+<text x="200.0" y="129.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">registration problems</text>
+<path d="M210.0,118.0 H486.0 Q490.0,118.0 490.0,122.0 V128.0 Q490.0,132.0 486.0,132.0 H210.0 Z" fill="#1183ad"/>
+<text x="498.0" y="129.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">35</text>
+<text x="200.0" y="151.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">contact customer service</text>
+<path d="M210.0,140.0 H478.0 Q482.0,140.0 482.0,144.0 V150.0 Q482.0,154.0 478.0,154.0 H210.0 Z" fill="#1183ad"/>
+<text x="490.0" y="151.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">34</text>
+<text x="200.0" y="173.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">delivery options</text>
+<path d="M210.0,162.0 H454.0 Q458.0,162.0 458.0,166.0 V172.0 Q458.0,176.0 454.0,176.0 H210.0 Z" fill="#1183ad"/>
+<text x="466.0" y="173.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">31</text>
+<text x="200.0" y="195.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">recover password</text>
+<path d="M210.0,184.0 H454.0 Q458.0,184.0 458.0,188.0 V194.0 Q458.0,198.0 454.0,198.0 H210.0 Z" fill="#1183ad"/>
+<text x="466.0" y="195.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">31</text>
+<text x="200.0" y="217.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">delivery options</text>
+<path d="M210.0,206.0 H422.0 Q426.0,206.0 426.0,210.0 V216.0 Q426.0,220.0 422.0,220.0 H210.0 Z" fill="#1183ad"/>
+<text x="434.0" y="217.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">27</text>
+<text x="200.0" y="239.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">contact human agent</text>
+<path d="M210.0,228.0 H422.0 Q426.0,228.0 426.0,232.0 V238.0 Q426.0,242.0 422.0,242.0 H210.0 Z" fill="#1183ad"/>
+<text x="434.0" y="239.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">27</text>
+<text x="200.0" y="261.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">contact customer service</text>
+<path d="M210.0,250.0 H374.0 Q378.0,250.0 378.0,254.0 V260.0 Q378.0,264.0 374.0,264.0 H210.0 Z" fill="#1183ad"/>
+<text x="386.0" y="261.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">21</text>
+<text x="200.0" y="283.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">contact human agent</text>
+<path d="M210.0,272.0 H358.0 Q362.0,272.0 362.0,276.0 V282.0 Q362.0,286.0 358.0,286.0 H210.0 Z" fill="#1183ad"/>
+<text x="370.0" y="283.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">19</text>
+<text x="200.0" y="305.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">delete account</text>
+<path d="M210.0,294.0 H358.0 Q362.0,294.0 362.0,298.0 V304.0 Q362.0,308.0 358.0,308.0 H210.0 Z" fill="#1183ad"/>
+<text x="370.0" y="305.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">19</text>
+<text x="200.0" y="327.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">registration problems</text>
+<path d="M210.0,316.0 H342.0 Q346.0,316.0 346.0,320.0 V326.0 Q346.0,330.0 342.0,330.0 H210.0 Z" fill="#1183ad"/>
+<text x="354.0" y="327.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">17</text>
+<text x="200.0" y="349.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">recover password</text>
+<path d="M210.0,338.0 H342.0 Q346.0,338.0 346.0,342.0 V348.0 Q346.0,352.0 342.0,352.0 H210.0 Z" fill="#1183ad"/>
+<text x="354.0" y="349.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">17</text>
+<text x="200.0" y="371.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">edit account</text>
+<path d="M210.0,360.0 H310.0 Q314.0,360.0 314.0,364.0 V370.0 Q314.0,374.0 310.0,374.0 H210.0 Z" fill="#1183ad"/>
+<text x="322.0" y="371.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">13</text>
+<line x1="10" y1="377.5" x2="750" y2="377.5" stroke="#a8bfc9" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="200.0" y="393.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">create account</text>
+<path d="M210.0,382.0 H534.0 Q538.0,382.0 538.0,386.0 V392.0 Q538.0,396.0 534.0,396.0 H210.0 Z" fill="none" stroke="#1183ad" stroke-width="2"/>
+<text x="546.0" y="393.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">41  ·  29% create account</text>
+<text x="200.0" y="415.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">switch account</text>
+<path d="M210.0,404.0 H414.0 Q418.0,404.0 418.0,408.0 V414.0 Q418.0,418.0 414.0,418.0 H210.0 Z" fill="none" stroke="#1183ad" stroke-width="2"/>
+<text x="426.0" y="415.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">26  ·  38% switch account</text>
+<text x="200.0" y="437.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">delete account</text>
+<path d="M210.0,426.0 H374.0 Q378.0,426.0 378.0,430.0 V436.0 Q378.0,440.0 374.0,440.0 H210.0 Z" fill="none" stroke="#1183ad" stroke-width="2"/>
+<text x="386.0" y="437.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">21  ·  38% delete account</text>
+<text x="200.0" y="459.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">edit account</text>
+<path d="M210.0,448.0 H350.0 Q354.0,448.0 354.0,452.0 V458.0 Q354.0,462.0 350.0,462.0 H210.0 Z" fill="none" stroke="#1183ad" stroke-width="2"/>
+<text x="362.0" y="459.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">18  ·  39% edit account</text>
+<text x="200.0" y="481.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">edit account</text>
+<path d="M210.0,470.0 H342.0 Q346.0,470.0 346.0,474.0 V480.0 Q346.0,484.0 342.0,484.0 H210.0 Z" fill="none" stroke="#1183ad" stroke-width="2"/>
+<text x="354.0" y="481.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">17  ·  41% edit account</text>
+<text x="200.0" y="503.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">switch account</text>
+<path d="M210.0,492.0 H318.0 Q322.0,492.0 322.0,496.0 V502.0 Q322.0,506.0 318.0,506.0 H210.0 Z" fill="none" stroke="#1183ad" stroke-width="2"/>
+<text x="330.0" y="503.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">14  ·  50% switch account</text>
+<text x="200.0" y="525.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">delete account</text>
+<path d="M210.0,514.0 H310.0 Q314.0,514.0 314.0,518.0 V524.0 Q314.0,528.0 310.0,528.0 H210.0 Z" fill="none" stroke="#1183ad" stroke-width="2"/>
+<text x="322.0" y="525.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">13  ·  46% delete account</text>
+<text x="200.0" y="547.0" font-size="12" fill="#003d56" text-anchor="end" font-weight="400">switch account</text>
+<path d="M210.0,536.0 H294.0 Q298.0,536.0 298.0,540.0 V546.0 Q298.0,550.0 294.0,550.0 H210.0 Z" fill="none" stroke="#1183ad" stroke-width="2"/>
+<text x="306.0" y="547.0" font-size="11" fill="#2c5a70" text-anchor="start" font-weight="400">11  ·  27% switch account</text>
+<line x1="210" y1="88" x2="210" y2="554" stroke="#a8bfc9" stroke-width="1"/>
+</svg>
